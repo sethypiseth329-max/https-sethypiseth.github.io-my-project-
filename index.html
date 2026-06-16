@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV Template Builder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <span class="topbar-title">📄 CV Template Builder</span>
+
+  <!-- COLOR PICKERS -->
+  <div class="color-controls">
+    <label>Sidebar
+      <input type="color" id="c-sidebar" value="#636363" oninput="applyColors()">
+    </label>
+    <label>Name Banner
+      <input type="color" id="c-banner" value="#8a8a8a" oninput="applyColors()">
+    </label>
+    <label>Accent / Labels
+      <input type="color" id="c-accent" value="#555555" oninput="applyColors()">
+    </label>
+    <label>Photo Circle
+      <input type="color" id="c-photo" value="#4ab9b9" oninput="applyColors()">
+    </label>
+
+    <!-- PRESET THEMES -->
+    <div class="presets">
+      <span class="preset-label">Presets:</span>
+      <button class="preset" style="background:#636363" onclick="setTheme('#636363','#8a8a8a','#555555','#4ab9b9')" title="Gray (Original)"></button>
+      <button class="preset" style="background:#1a3a5c" onclick="setTheme('#1a3a5c','#2563a8','#1a3a5c','#2563a8')" title="Navy Blue"></button>
+      <button class="preset" style="background:#1f4d2e" onclick="setTheme('#1f4d2e','#2e7d45','#1f4d2e','#2e7d45')" title="Dark Green"></button>
+      <button class="preset" style="background:#6b0f1a" onclick="setTheme('#6b0f1a','#a0172a','#6b0f1a','#c9a84c')" title="Maroon & Gold"></button>
+      <button class="preset" style="background:#3b1f6e" onclick="setTheme('#3b1f6e','#6b3fa0','#3b1f6e','#a084d8')" title="Purple"></button>
+      <button class="preset" style="background:#b5451b" onclick="setTheme('#b5451b','#e05a22','#b5451b','#f4a261')" title="Burnt Orange"></button>
+      <button class="preset" style="background:#0d5c63" onclick="setTheme('#0d5c63','#117a84','#0d5c63','#56cfe1')" title="Teal"></button>
+    </div>
+  </div>
+</div>
+
+<div class="app">
+
+  <!-- ── SIDEBAR FORM ── -->
+  <div class="sidebar">
+    <h2>Your Information</h2>
+
+    <div class="field-group">
+      <label>Full Name</label>
+      <input id="f-name" value="SAM LYCHING" oninput="render()">
+    </div>
+
+    <div style="text-align:center;margin:8px 0 4px">
+      <div class="photo-circle" onclick="document.getElementById('photo-upload').click()" id="photo-wrap">
+        <span>Click to<br>upload<br>photo</span>
+      </div>
+      <div class="photo-hint">Click circle to upload photo</div>
+      <input type="file" id="photo-upload" accept="image/*" onchange="loadPhoto(this)">
+    </div>
+
+    <div class="section-title">Contact</div>
+    <div class="field-group"><label>Phone</label><input id="f-phone" value="015 831 788" oninput="render()"></div>
+    <div class="field-group"><label>Email</label><input id="f-email" value="Samlyching@gmail.com" oninput="render()"></div>
+    <div class="field-group"><label>Address</label><input id="f-address" value="SangKat, Savyrlom, Takhmao Town, Kandal Province" oninput="render()"></div>
+    <div class="field-group"><label>Nationality</label><input id="f-nationality" value="Cambodian" oninput="render()"></div>
+
+    <div class="section-title">Personal Data</div>
+    <div class="field-group"><label>Sex</label><input id="f-sex" value="Female" oninput="render()"></div>
+    <div class="field-group"><label>Marital Status</label><input id="f-marital" value="Single" oninput="render()"></div>
+    <div class="field-group"><label>Date of Birth</label><input id="f-dob" value="13 May 2004" oninput="render()"></div>
+    <div class="field-group"><label>Current Address</label><input id="f-curaddr" value="Sangkat Svayrlom, Krong Takhmao, Kandal Province, Cambodia" oninput="render()"></div>
+
+    <div class="section-title">Education</div>
+    <div id="edu-list"></div>
+    <button class="add-btn" onclick="addEdu()">+ Add Education</button>
+
+    <div class="section-title">Skills</div>
+    <div id="skills-list"></div>
+    <button class="add-btn" onclick="addSkill()">+ Add Skill</button>
+
+    <div class="section-title">Languages</div>
+    <div id="lang-list"></div>
+    <button class="add-btn" onclick="addLang()">+ Add Language</button>
+
+    <div class="section-title">References</div>
+    <div id="ref-list"></div>
+    <button class="add-btn" onclick="addRef()">+ Add Reference</button>
+  </div>
+
+  <!-- ── PREVIEW PANE ── -->
+  <div class="preview-pane">
+    <div class="export-bar">
+      <button class="export-btn pdf" onclick="exportPDF()">🖨️ Export / Print as PDF</button>
+      <button class="export-btn word" onclick="exportWord()">📥 Download as Word (.doc)</button>
+    </div>
+    <div id="cv-preview"></div>
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
